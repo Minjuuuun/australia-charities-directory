@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Australia ACNC Registered Charities Directory</title>
+<meta name="description" content="Search 1,200 Australian ACNC registered charities sampled across all 8 states and territories (94 Large, 107 Medium, 774 Small).">
+<link rel="canonical" href="https://minjuuuun.github.io/australia-charities-directory/">
+<style>
+:root {
+  --bg: #faf9f6; --surface: #fff; --ink: #111827; --muted: #4b5563;
+  --border: #e5e7eb; --accent: #0f5132; --subtle: #f9fafb;
+  --highlight: #6ee7b7; --on-highlight: #052e16; --on-dark: #f9fafb;
+  --dark-muted: #d1d5db; --dark-border: #6b7280;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+  --heading: clamp(28px, 4vw, 38px); --section: 21px; --body: 15px; --small: 13px;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: var(--body)/1.55 var(--font); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.cta :focus-visible { outline-color: var(--highlight); }
+.wrap { max-width: 1120px; margin: auto; padding-inline: 20px; }
+header { background: var(--surface); border-bottom: 1px solid var(--border); }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 16px; }
+.brand { color: var(--ink); font-weight: 700; }
+nav { display: flex; flex-wrap: wrap; gap: 5px 18px; }
+nav, .meta { font-size: var(--small); color: var(--muted); }
+.hero { padding: 34px 0 28px; border-bottom: 1px solid var(--border); }
+.hero .meta { margin: 0 0 8px; }
+h1 { margin: 0 0 10px; font-size: var(--heading); line-height: 1.13; letter-spacing: -.025em;
+  min-width: 0; overflow-wrap: break-word; }
+h2 { font-size: var(--section); line-height: 1.25; letter-spacing: -.015em; margin: 0 0 14px; }
+p { margin: 0 0 12px; }
+.lead { max-width: 740px; color: var(--muted); }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0 0; }
+.kpi { margin: 0; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 11px 15px; display: flex; flex-direction: column-reverse; }
+.kpi dt { color: var(--muted); font-size: var(--small); }
+.kpi dd { margin: 0; font-size: var(--section); font-weight: 700; font-variant-numeric: tabular-nums; }
+.cta { margin-top: 22px; background: var(--ink); color: var(--on-dark); border-radius: 12px;
+  padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 18px; }
+.cta h2 { margin: 0 0 3px; font-size: var(--body); letter-spacing: normal; }
+.cta p { margin: 0; color: var(--dark-muted); font-size: var(--small); }
+.cta nav a { border: 1px solid var(--dark-border); padding: 7px 12px; border-radius: 8px;
+  color: var(--on-dark); font-weight: 600; }
+.cta nav a.primary { background: var(--highlight); color: var(--on-highlight); border-color: var(--highlight); }
+main.wrap { padding-block: 28px 44px; }
+main section + section { margin-top: 34px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.controls input, .controls select, button { min-width: 0; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); color: var(--ink); padding: 9px 12px; font: inherit; }
+.controls input { flex: 1 1 245px; }
+.controls select { max-width: 100%; }
+button:not(:disabled) { cursor: pointer; color: var(--accent); }
+button:disabled { color: var(--muted); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+table { width: 100%; min-width: 650px; border-collapse: collapse; font-size: var(--small); }
+th, td { padding: 10px 13px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--subtle); color: var(--muted); font-weight: 600; }
+tbody tr:last-child td { border-bottom: 0; }
+td:first-child { width: 38%; font-weight: 600; overflow-wrap: anywhere; }
+td:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pagination { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pagination p { margin: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr)); gap: 9px; }
+.grid a { display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 9px 13px; }
+.grid a:hover { border-color: var(--accent); }
+.grid .meta { white-space: nowrap; }
+footer { border-top: 1px solid var(--border); padding-block: 22px; }
+footer .meta { margin: 0; }
+@media (max-width: 620px) {
+  .wrap { padding-inline: 16px; }
+  .hero { padding-top: 23px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .kpi { padding: 8px 10px; }
+  .cta { padding: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Australia ACNC Registered Charities Directory", "description": "Search 1,200 Australian ACNC registered charities sampled across all 8 states and territories (94 Large, 107 Medium, 774 Small).", "url": "https://minjuuuun.github.io/australia-charities-directory/", "dateModified": "2026-12-11", "isBasedOn": "https://data.gov.au/data/dataset/b050b242-4487-4306-abf5-07ca073e5594", "license": "https://creativecommons.org/licenses/by/3.0/au/"}</script>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="./">Australia ACNC Charities Directory</a>
+<nav aria-label="Directory">
+<a href="./#search">Search</a><a href="./#agency">Agencies</a>
+<a href="./#purpose">Purposes &amp; sizes</a>
+<a href="https://data.gov.au/data/dataset/b050b242-4487-4306-abf5-07ca073e5594">Source</a>
+</nav></div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="meta">Snapshot 2026-12-11  |  8 Australian States &amp; Territories</p>
+    <h1>Australia ACNC Registered Charities Directory</h1>
+    <p class="lead">Search 1,200 Australian ACNC registered charities sampled across all 8 states and territories (94 Large, 107 Medium, 774 Small).</p>
+    <dl class="kpis"><div class="kpi"><dt>Charities</dt><dd>1,200</dd></div><div class="kpi"><dt>Large charities</dt><dd>94</dd></div><div class="kpi"><dt>Medium charities</dt><dd>107</dd></div><div class="kpi"><dt>States &amp; territories</dt><dd>8</dd></div></dl>
+    <div class="cta">
+      <div><h2>Australia ACNC Charities CSV pack</h2><p>Multi-state ACNC registered charities sample plus a dedicated table of Large registered charities.</p></div>
+      <nav aria-label="Data and source">
+        <a class="primary" href="https://kdataworks.gumroad.com/">Browse CSV packs</a>
+        <a href="https://data.gov.au/data/dataset/b050b242-4487-4306-abf5-07ca073e5594">Official source</a>
+      </nav>
+    </div>
+  </div>
+</section>
+<main class="wrap">
+<section id="search"><h2>Search registered charities</h2>
+<div class="controls"><input id="q" type="search" aria-label="Search titles, agencies or reference numbers" placeholder="Search titles, agencies or reference numbers"><select id="filter" aria-label="Purposes &amp; sizes"><option value="">All purposes &amp; sizes</option><option value="culture">Culture</option><option value="education">Education</option><option value="general-charity">General Charity</option><option value="health">Health</option><option value="large-charity">Large Charity</option><option value="medium-charity">Medium Charity</option><option value="natural-environment">Natural Environment</option><option value="small-charity">Small Charity</option><option value="social-public-welfare">Social &amp; Public Welfare</option><option value="unknown-charity">Unknown Charity</option></select></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Registered charities"><table><thead><tr><th scope="col">Charity Legal Name</th><th scope="col">State</th><th scope="col">Size</th><th scope="col">Registered</th></tr></thead><tbody><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=20613885410">Marradhali Aboriginal Corporation</a></td><td>NSW</td><td>Unknown</td><td>11/10/2023</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=84769492637">THINK OF THE FIVE ARRIVE ALIVE INCORPORATED</a></td><td>NSW</td><td>Unknown</td><td>06/11/2024</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=12650045453">PASS TO ME LIMITED</a></td><td>NSW</td><td>Small</td><td>10/05/2021</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=14137645904">Port Stephens Third Age Learning Inc</a></td><td>NSW</td><td>Small</td><td>01/06/2024</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=75313755767">NORTH WEST REGIONAL LANDCARERS INC</a></td><td>NSW</td><td>Medium</td><td>11/10/2023</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=54281755117">Catholic Cemeteries &amp; Crematoria Trust</a></td><td>NSW</td><td>Large</td><td>28/06/2024</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=71689974409">TECHNION AUSTRALIA PBI LIMITED</a></td><td>NSW</td><td>Unknown</td><td>20/08/2025</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=29688056939">PROCAN TECHNOLOGIES LTD</a></td><td>NSW</td><td>Unknown</td><td>16/06/2025</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=83316742501">Wilks Family Foundation</a></td><td>NSW</td><td>Unknown</td><td>11/06/2024</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=15687120878">LINK WENTWORTH NORTH MANLY LIMITED</a></td><td>NSW</td><td>Unknown</td><td>27/05/2025</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=13000864077">NATURAL AREAS PTY LTD</a></td><td>NSW</td><td>Unknown</td><td>19/08/2021</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=86907037871">Ngemba Nation Elders Indigenous Corporation</a></td><td>NSW</td><td>Unknown</td><td>14/04/2025</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=15659629662">The Solis Ensemble</a></td><td>NSW</td><td>Small</td><td>08/10/2024</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=32948847615">The Trustee for GRUGEON FAMILY CHARITABLE FOUNDATION</a></td><td>NSW</td><td>Small</td><td>17/05/2021</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=18246792704">GEORGES RIVER COMBINED COUNCILS&#x27; COMMITTEE INCORPORATED</a></td><td>NSW</td><td>Medium</td><td>27/04/2017</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=45689272320">THE DANDELION COLLECTIVE LTD</a></td><td>NSW</td><td>Unknown</td><td>22/07/2025</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=24998086842">Narrabri Men&#x27;s Shed Inc</a></td><td>NSW</td><td>Small</td><td>03/12/2012</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=50309082431">The Eli Chatfield Foundation Incorporated</a></td><td>NSW</td><td>Unknown</td><td>30/07/2025</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=95453823952">Seventh-day Adventist Church (Pacific) Trust</a></td><td>NSW</td><td>Large</td><td>01/07/2020</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=74322615025">De Dominicis Foundation</a></td><td>NSW</td><td>Small</td><td>04/05/2021</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=46124201031">Loefam Foundation</a></td><td>NSW</td><td>Small</td><td>24/05/2021</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=41625935140">UNTANGLE THE BRAIN LIMITED</a></td><td>NSW</td><td>Small</td><td>18/05/2021</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=52648608342">BFF 4 CHANGE LTD</a></td><td>NSW</td><td>Small</td><td>12/03/2021</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=53470910212">The Trustee for the Louis Koala Foundation</a></td><td>NSW</td><td>Small</td><td>23/03/2021</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=23850316226">AUSTRALIAN JEWISH ASSOCIATION TZEDAKAH INCORPORATED</a></td><td>NSW</td><td>Small</td><td>07/09/2020</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=19278285465">The Trustee for the Jimfan Foundation</a></td><td>NSW</td><td>Small</td><td>25/01/2021</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=96171939285">The Vitek Foundation</a></td><td>NSW</td><td>Small</td><td>18/05/2021</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=37650268385">WHAT ABILITY FOUNDATION LIMITED</a></td><td>NSW</td><td>Small</td><td>17/05/2021</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=15650371529">SGCH KEYS LIMITED</a></td><td>NSW</td><td>Large</td><td>20/05/2021</td></tr><tr><td><a href="https://www.acnc.gov.au/charity/charities?search=81445748588">Australian Society for Biophysics Inc.</a></td><td>NSW</td><td>Small</td><td>03/05/2021</td></tr></tbody></table></div>
+<div class="pagination"><p class="meta" id="status" aria-live="polite">Showing 30 of 1,200 records</p>
+<div><button type="button" id="prev" disabled>Previous</button> <button type="button" id="next" disabled>Next</button></div></div>
+</section>
+<section id="agency"><h2>Browse by agency</h2><div class="grid"><a href="agency/tas-small.html"><span>TAS (Small)</span><span class="meta">113</span></a><a href="agency/sa-small.html"><span>SA (Small)</span><span class="meta">111</span></a><a href="agency/nsw-small.html"><span>NSW (Small)</span><span class="meta">106</span></a><a href="agency/act-small.html"><span>ACT (Small)</span><span class="meta">97</span></a><a href="agency/vic-small.html"><span>VIC (Small)</span><span class="meta">97</span></a><a href="agency/wa-small.html"><span>WA (Small)</span><span class="meta">97</span></a><a href="agency/qld-small.html"><span>QLD (Small)</span><span class="meta">96</span></a><a href="agency/nt-small.html"><span>NT (Small)</span><span class="meta">57</span></a><a href="agency/nt-unknown.html"><span>NT (Unknown)</span><span class="meta">48</span></a><a href="agency/wa-unknown.html"><span>WA (Unknown)</span><span class="meta">38</span></a><a href="agency/qld-unknown.html"><span>QLD (Unknown)</span><span class="meta">37</span></a><a href="agency/nt-large.html"><span>NT (Large)</span><span class="meta">26</span></a><a href="agency/vic-unknown.html"><span>VIC (Unknown)</span><span class="meta">26</span></a><a href="agency/nsw-unknown.html"><span>NSW (Unknown)</span><span class="meta">25</span></a><a href="agency/act-unknown.html"><span>ACT (Unknown)</span><span class="meta">20</span></a><a href="agency/sa-unknown.html"><span>SA (Unknown)</span><span class="meta">20</span></a><a href="agency/nt-medium.html"><span>NT (Medium)</span><span class="meta">19</span></a><a href="agency/act-medium.html"><span>ACT (Medium)</span><span class="meta">18</span></a><a href="agency/act-large.html"><span>ACT (Large)</span><span class="meta">15</span></a><a href="agency/sa-medium.html"><span>SA (Medium)</span><span class="meta">14</span></a><a href="agency/tas-medium.html"><span>TAS (Medium)</span><span class="meta">14</span></a><a href="agency/vic-medium.html"><span>VIC (Medium)</span><span class="meta">14</span></a><a href="agency/vic-large.html"><span>VIC (Large)</span><span class="meta">13</span></a><a href="agency/tas-large.html"><span>TAS (Large)</span><span class="meta">12</span></a><a href="agency/tas-unknown.html"><span>TAS (Unknown)</span><span class="meta">11</span></a><a href="agency/nsw-large.html"><span>NSW (Large)</span><span class="meta">10</span></a><a href="agency/wa-medium.html"><span>WA (Medium)</span><span class="meta">10</span></a><a href="agency/nsw-medium.html"><span>NSW (Medium)</span><span class="meta">9</span></a><a href="agency/qld-medium.html"><span>QLD (Medium)</span><span class="meta">9</span></a><a href="agency/qld-large.html"><span>QLD (Large)</span><span class="meta">8</span></a><a href="agency/sa-large.html"><span>SA (Large)</span><span class="meta">5</span></a><a href="agency/wa-large.html"><span>WA (Large)</span><span class="meta">5</span></a></div></section>
+<section id="purpose"><h2>Browse by purposes &amp; sizes</h2>
+<div class="grid"><a href="purpose/small-charity.html"><span>Small Charity</span><span class="meta">774</span></a><a href="purpose/social-public-welfare.html"><span>Social &amp; Public Welfare</span><span class="meta">402</span></a><a href="purpose/general-charity.html"><span>General Charity</span><span class="meta">359</span></a><a href="purpose/education.html"><span>Education</span><span class="meta">244</span></a><a href="purpose/unknown-charity.html"><span>Unknown Charity</span><span class="meta">225</span></a><a href="purpose/culture.html"><span>Culture</span><span class="meta">194</span></a><a href="purpose/health.html"><span>Health</span><span class="meta">167</span></a><a href="purpose/medium-charity.html"><span>Medium Charity</span><span class="meta">107</span></a><a href="purpose/natural-environment.html"><span>Natural Environment</span><span class="meta">105</span></a><a href="purpose/large-charity.html"><span>Large Charity</span><span class="meta">94</span></a></div></section>
+</main>
+<script>
+const query = document.querySelector('#q');
+const select = document.querySelector('#filter');
+const tbody = document.querySelector('tbody');
+const status = document.querySelector('#status');
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+const size = 30;
+let page = 0;
+let rows;
+
+function render() {
+  if (!rows) return;
+  const terms = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const matches = rows.filter(row => (!select.value || row.groups.includes(select.value)) &&
+    terms.every(term => row.search.includes(term)));
+  const offset = page * size;
+  const visible = matches.slice(offset, offset + size);
+  tbody.replaceChildren();
+  for (const item of visible) {
+    const row = tbody.insertRow();
+    item.cells.forEach((value, index) => {
+      const cell = row.insertCell();
+      if (index === 0 && item.url) {
+        const a = document.createElement('a');
+        a.href = item.url;
+        a.textContent = value;
+        cell.append(a);
+      } else cell.textContent = value;
+    });
+  }
+  if (!visible.length) {
+    const cell = tbody.insertRow().insertCell();
+    cell.colSpan = document.querySelectorAll('th').length;
+    cell.textContent = 'No matches. Try another term or category.';
+  }
+  status.textContent = matches.length
+    ? `${offset + 1}–${offset + visible.length} of ${matches.length.toLocaleString()} records` : '0 records';
+  prev.disabled = page === 0;
+  next.disabled = offset + size >= matches.length;
+}
+function reset() { page = 0; render(); }
+query.addEventListener('input', reset);
+select.addEventListener('change', reset);
+prev.addEventListener('click', () => { page--; render(); });
+next.addEventListener('click', () => { page++; render(); });
+fetch('search_index.json').then(response => {
+  if (!response.ok) throw new Error(response.status);
+  return response.json();
+}).then(index => { rows = index; reset(); }).catch(() => {
+  status.textContent = 'Search could not load. Use the agency and category links below.';
+  query.disabled = select.disabled = true;
+});
+</script>
+<!-- CROSSLINK:START -->
+<style>
+.xlinks{max-width:1120px;margin:36px auto;padding:0 20px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;color:#111827}
+.xlinks h2{font-size:20px;font-weight:700;margin:0 0 12px;letter-spacing:-.015em}
+.xlinks nav{display:flex;flex-wrap:wrap;gap:8px 10px}
+.xlinks a{background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;color:#0f5132;text-decoration:none;white-space:nowrap}
+.xlinks a:hover{border-color:#0f5132;text-decoration:none;background:#ecfdf5}
+.xlinks a.hub{background:#0f5132;border-color:#0f5132;color:#fff}
+.xlinks a.hub:hover{background:#0a3622}
+</style>
+<section class="xlinks" aria-label="Related public data directories"><h2>Explore More Public Data Directories</h2><nav><a href="https://minjuuuun.github.io/uk-visa-sponsors-directory/" rel="noopener">UK Visa Sponsors</a><a href="https://minjuuuun.github.io/us-h1b-sponsors-directory/" rel="noopener">US H-1B Sponsors</a><a href="https://minjuuuun.github.io/global-scholarships-directory/" rel="noopener">Global Scholarships</a><a href="https://minjuuuun.github.io/uk-public-tenders-directory/" rel="noopener">UK Public Tenders</a><a href="https://minjuuuun.github.io/us-startup-funding-formd-directory/" rel="noopener">US Startup Funding (SEC Form D)</a><a href="https://minjuuuun.github.io/us-clinical-trials-directory/" rel="noopener">US Clinical Trials</a><a href="https://minjuuuun.github.io/us-fda-recalls-devices-directory/" rel="noopener">US FDA Recalls &amp; Devices</a><a href="https://minjuuuun.github.io/us-npi-healthcare-directory/" rel="noopener">US NPI Healthcare</a><a href="https://minjuuuun.github.io/world-bank-tenders-directory/" rel="noopener">World Bank Procurement</a><a href="https://minjuuuun.github.io/us-federal-regulations-directory/" rel="noopener">US Federal Register</a><a href="https://minjuuuun.github.io/australia-tenders-directory/" rel="noopener">Australia AusTender</a><a href="https://minjuuuun.github.io/eu-ema-medicines-directory/" rel="noopener">EU EMA Medicines</a><a href="https://minjuuuun.github.io/us-epa-facilities-directory/" rel="noopener">US EPA Facilities</a><a class="hub" href="https://minjuuuun.github.io/kdata-public-data-hub/" rel="noopener"><strong>All 14 directories (Hub) →</strong></a></nav></section>
+<!-- CROSSLINK:END -->
+<footer><div class="wrap"><p class="meta">Source <a href="https://data.gov.au/data/dataset/b050b242-4487-4306-abf5-07ca073e5594">Australian Charities and Not-for-profits Commission (ACNC) via data.gov.au</a>.
+Adapted from ACNC Charity Register on data.gov.au under CC BY 3.0 AU. Maintained by <a href="https://apify.com/kdata-works">kdata-works</a>.</p></div></footer>
+</body></html>
